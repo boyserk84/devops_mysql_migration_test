@@ -1,0 +1,25 @@
+services:
+  db: 
+    image: mysql:8.4.7 
+    environment:
+      MYSQL_ROOT_PASSWORD: root # Set the root password for MySQL
+      MYSQL_DATABASE: startupDatabase # Optional: Create a default database on startup
+      # MYSQL_USER: myuser # Optional: Create a new user
+      # MYSQL_PASSWORD: mypassword # Optional: Set password for the new user
+    ports:
+      - "3306:3306" # Map host port 3306 to container port 3306
+    volumes:
+      - mysql_data:/var/lib/mysql # Persist data to a named volume
+    restart: always # Ensure the container restarts automatically
+
+  adminer:
+      image: adminer:latest
+      ports:
+        - "8080:8080" # Expose Adminer on port 8080
+      depends_on:
+        - db # Ensure database starts before Adminer
+      environment:
+        ADMINER_DEFAULT_SERVER: db
+
+volumes:
+  mysql_data: # Define the named volume for data persistence
