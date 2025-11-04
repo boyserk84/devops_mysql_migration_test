@@ -1,8 +1,10 @@
-# MySQL Migration Local Test
+# DevOps: MySQL Migration Local Test
 
-## Prerequisite
+Using `Docker` container to launch MySQL instance locally for verifying the `sql` can be migrated successfully to a newer version prior to the actual migration.
+
+## Prerequisites
 - Docker `4.48.0` or higher
-- MySQL database file
+- `MySQL` database file (e.g. `sql`)
 
 ## How to get the docker up
 1. Go to the directory where the docker-compose.yml is located
